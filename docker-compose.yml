@@ -1,0 +1,16 @@
+# PraulBox™ — Container Manager project "praulbox" in /volume1/docker/praulbox
+#
+# Host networking: Caddy listens straight on the NAS and reaches the games on
+# 127.0.0.1:8086/8087/8095, and Funnel's localhost connection stays visible to
+# Caddy (that's what lets Music Bingo tell home from away).
+services:
+  praulbox:
+    image: caddy:2.10-alpine
+    container_name: praulbox
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - PRAULBOX_PORT=8099
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro

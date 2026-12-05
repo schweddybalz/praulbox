@@ -1,0 +1,53 @@
+# PraulBox™ — one front door for the party games.
+# Tailscale Funnel → this Caddy (:{$PRAULBOX_PORT}) → each game's own container.
+#
+# Adding a game = one block below + one button in site/index.html.
+
+{
+	admin off
+	auto_https off
+	servers {
+		# Funnel/tailscaled connects from localhost and sends the real client
+		# address in X-Forwarded-For. Trust that header only from localhost, so
+		# nobody on the LAN can fake one. Music Bingo's home check relies on it.
+		trusted_proxies static 127.0.0.1/8 ::1
+	}
+}
+
+:{$PRAULBOX_PORT:8099} {
+	encode gzip
+
+	# /bingo → /bingo/ (pages use relative URLs, so the trailing slash matters)
+	redir /bingo /bingo/ 308
+	redir /pinpanic /pinpanic/ 308
+	redir /jeopardy /jeopardy/ 308
+
+	handle_path /bingo/* {
+		reverse_proxy {$BINGO_UPSTREAM:127.0.0.1:8086} {
+			header_up X-Forwarded-Prefix /bingo
+		}
+	}
+	handle_path /pinpanic/* {
+		reverse_proxy {$PINPANIC_UPSTREAM:127.0.0.1:8087} {
+			header_up X-Forwarded-Prefix /pinpanic
+		}
+	}
+	handle_path /jeopardy/* {
+		reverse_proxy {$JEOPARDY_UPSTREAM:127.0.0.1:8095} {
+			header_up X-Forwarded-Prefix /jeopardy
+		}
+	}
+
+	# Game picker
+	handle {
+		root * /srv
+		file_server
+	}
+
+	# A game container that isn't running → friendly page instead of a blank 502
+	handle_errors 502 503 504 {
+		root * /srv
+		rewrite * /down.html
+		file_server
+	}
+}
