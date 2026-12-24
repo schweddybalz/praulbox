@@ -43,7 +43,7 @@
     display: flex; flex-direction: column; gap: 14px; transition: transform .12s;
   }
   .game:hover { transform: translateY(-3px); }
-  .game.bingo { --c: var(--bingo); } .game.pin { --c: var(--pin); } .game.jeop { --c: var(--jeop); }
+  .game.bingo { --c: var(--bingo); } .game.pin { --c: var(--pin); } .game.jeop { --c: var(--jeop); } .game.xmas { --c: #ff5a5f; }
   .emoji { font-size: 56px; line-height: 1; }
   .game h2 { font-family: 'Bowlby One', Impact, sans-serif; font-weight: 400; font-size: 34px; margin: 0; color: var(--c); }
   .game p { margin: 0; color: var(--dim); font-size: 17px; flex: 1; }
@@ -69,7 +69,15 @@
     <h2>Music Bingo</h2>
     <p>Name that tune, place it on your timeline, and fill your card before anyone else.</p>
     <a class="play" href="bingo/">Join on this phone</a>
-    <a class="tv" href="bingo/tv">📺 Open the TV / host screen</a>
+    <a class="tv" href="bingo/tv?edition=regular">📺 Open the TV / host screen</a>
+  </section>
+
+  <section class="game xmas">
+    <div class="emoji">🎄</div>
+    <h2>Christmas Hitster</h2>
+    <p>Music Bingo and Timeline with nothing but Christmas songs. Snow included.</p>
+    <a class="play" href="bingo/">Join on this phone</a>
+    <a class="tv" href="bingo/tv?edition=xmas">📺 Open the TV / host screen</a>
   </section>
 
   <section class="game pin">
