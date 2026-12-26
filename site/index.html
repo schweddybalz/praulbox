@@ -43,6 +43,7 @@
     display: flex; flex-direction: column; gap: 14px; transition: transform .12s;
   }
   .game:hover { transform: translateY(-3px); }
+  .game[hidden] { display: none; }
   .game.bingo { --c: var(--bingo); } .game.pin { --c: var(--pin); } .game.jeop { --c: var(--jeop); } .game.xmas { --c: #ff5a5f; }
   .emoji { font-size: 56px; line-height: 1; }
   .game h2 { font-family: 'Bowlby One', Impact, sans-serif; font-weight: 400; font-size: 34px; margin: 0; color: var(--c); }
@@ -72,7 +73,7 @@
     <a class="tv" href="bingo/tv?edition=regular">📺 Open the TV / host screen</a>
   </section>
 
-  <section class="game xmas">
+  <section class="game xmas" id="xmasCard" hidden>
     <div class="emoji">🎄</div>
     <h2>Christmas Hitster</h2>
     <p>Music Bingo and Timeline with nothing but Christmas songs. Snow included.</p>
@@ -97,6 +98,16 @@
   </section>
 </main>
 
+<script>
+  // 🎄 card only shows from Thanksgiving (4th Thursday of November) through New Year's Day
+  (() => {
+    const now = new Date(), y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+    const nov1 = new Date(y, 10, 1).getDay();                     // weekday of Nov 1
+    const thanksgiving = 1 + ((4 - nov1 + 7) % 7) + 21;           // date of the 4th Thursday
+    const inSeason = (m === 10 && d >= thanksgiving) || m === 11 || (m === 0 && d === 1);
+    document.getElementById("xmasCard").hidden = !inSeason;
+  })();
+</script>
 <footer>Scan the QR code on the TV to join a game that's already set up.</footer>
 </body>
 </html>
